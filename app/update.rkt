@@ -49,7 +49,16 @@
 
 ;; Manifest fetch uses the moving latest feed; artifact URLs inside the
 ;; signed manifest are pinned to the concrete release tag.
+;;
+;; dl.jrtx.site is a Cloudflare worker in front of the GitHub release: the
+;; same signed manifest, served from a node that is reachable from mainland
+;; China. The edge is tried first and GitHub remains the fallback; nothing
+;; about trust changes, because the manifest signature and the artifact
+;; SHA-256 are verified whichever host delivered the bytes.
 (define default-feed-url
+  "https://dl.jrtx.site/turlamai/fileboundary/releases/latest/download/update-stable.json")
+
+(define github-feed-url
   "https://github.com/turlamai/fileboundary/releases/latest/download/update-stable.json")
 
 ;; ---- operator settings (per-user, never the install tree) ----
@@ -110,6 +119,10 @@
     [("msi") 'msi]
     [else #f]))
 
+;; The install flavor the process-wide instance was built with, so the
+;; GitHub fallback below can rebuild it with the same flavor.
+(define flavor-box (box #f))
+
 (define (make-app-updater #:feed-url [feed-url default-feed-url]
                           #:install-kind [install-kind #f]
                           #:current-version [version product-version]
@@ -138,6 +151,7 @@
 (define (current-updater!) (unbox updater-box))
 
 (define (update-flavor! flavor-string)
+  (set-box! flavor-box flavor-string)
   (set-box! updater-box
             (make-app-updater #:install-kind (resolve-flavor flavor-string))))
 
@@ -146,9 +160,24 @@
 ;; A settled check: the result the caller reports AND the throttle stamp
 ;; (a stamp means an answer or a definitive failure — never a merely
 ;; attempted one, so one offline launch cannot silence four hours).
+;;
+;; A check the edge cannot answer is repeated against GitHub. The managed
+;; updater takes the feed URL when the instance is built, so the fallback
+;; rebuilds the process-wide instance on the GitHub feed (same flavor).
+;; An explicitly built instance (CLI, tests) is not affected.
 (define (update-check-update!)
   (begin0
-    (updater-check! (current-updater!))
+    (with-handlers
+        ([exn:fail?
+          (lambda (e)
+            (set-box! updater-box
+                      (make-app-updater
+                       #:feed-url github-feed-url
+                       #:install-kind (and (unbox flavor-box)
+                                           (resolve-flavor (unbox flavor-box)))))
+            (with-handlers ([exn:fail? (lambda (_) (raise e))])
+              (updater-check! (current-updater!))))])
+      (updater-check! (current-updater!)))
     (stamp-silent-checked!)))
 
 (define (stamp-silent-checked!)
