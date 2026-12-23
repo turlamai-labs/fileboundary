@@ -25,6 +25,20 @@ Windows 原生文件诊断与授权文件恢复研究工具。本地优先，提
 
 在[发布页](https://github.com/turlamai/fileboundary/releases)查看可用 Windows x64 产物。主要安装方式规划为 MSI，便携包与源码包以实际发布为准。参阅 [Windows QA](docs/windows-qa.zh-CN.md) 与 [安装发布策略](docs/decisions/ADR-0010-windows-msi-install-face.md)。
 
+## 面向 agent 的命令行
+
+引擎的核心用例不开桌面窗口也能调用。在源码目录中用 Racket CS 9.3 运行 CLI；每次调用只输出一份 JSON，退出码 `0` 表示成功，`1` 表示结果不完整，`2` 表示用法错误，`3` 表示运行错误。完整契约见 [docs/cli-contract.md](docs/cli-contract.md)。
+
+```bash
+racket src/cli.rkt version
+racket src/cli.rkt scan "C:\Encrypted" --max-files 500
+racket src/cli.rkt doctor
+racket src/cli.rkt verify --original "C:\Encrypted\document.pdf" --exported "D:\ApprovedExports\document.pdf"
+racket src/cli.rkt decrypt --in "C:\Encrypted\doc.docx" --out "D:\Recovered\doc.docx" --pad D:\keys\pad.json
+```
+
+安装包与便携包目前只带桌面程序，CLI 尚未打包成可执行入口。
+
 ## 产品设计
 
 [设计规范](design/DESIGN.md) · [原型源码](design/index.html) · [官网源码](site/index.html)

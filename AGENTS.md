@@ -16,6 +16,17 @@ FileBoundary 是 Windows 透明文件加密的**对抗恢复研究**项目：机
 3. 仓库私有、仅限内部使用、不分发；恢复产物、密钥材料、解密器与绕过工具留在所有者控制范围内，不入库、不外发。
 4. 复制成功 ≠ 解密成功。任何「成功」声明必须带证据（见下文「禁止虚假完成声明」）。
 
+## 入口
+
+| 入口 | 技术栈 | 目录 | 状态 |
+| --- | --- | --- | --- |
+| Windows 桌面 | Rivet / WinUI 3 | `windows/`、`app/backend.rkt` | 可用 |
+| agent 入口（CLI） | Racket，`src/cli.rkt` 直接适配引擎 | `src/cli.rkt` | 可用（version、scan、doctor、verify、decrypt、pad twin、update） |
+
+CLI 与桌面共用同一份引擎；命令、JSON 信封与退出码以 [docs/cli-contract.md](docs/cli-contract.md) 为准，
+契约由 `windows-core.yml` 真实跑 CLI 进程校验。CLI 目前从源码运行（`racket src/cli.rkt`），
+尚未随安装包交付可执行入口；交付形态待定后走 ADR。
+
 ## 结构
 
 初始化阶段的目录约定；随原型导入演进，变更走 ADR：

@@ -25,6 +25,20 @@ Use only on systems you own and administer. Preserve original files. A recognize
 
 Check [Releases](https://github.com/turlamai/fileboundary/releases) for available Windows x64 assets. The intended primary installer is MSI; portable packages and source distributions depend on the release. See [Windows QA](docs/windows-qa.md) and [release policy](docs/decisions/ADR-0010-windows-msi-install-face.md).
 
+## Command line for agents
+
+The engine's core use cases are callable without the desktop window. Run the CLI from a source checkout with Racket CS 9.3; it prints one JSON document and uses exit code `0` for success, `1` for a partial result, `2` for a usage error and `3` for a runtime error. The full contract is in [docs/cli-contract.md](docs/cli-contract.md).
+
+```bash
+racket src/cli.rkt version
+racket src/cli.rkt scan "C:\Encrypted" --max-files 500
+racket src/cli.rkt doctor
+racket src/cli.rkt verify --original "C:\Encrypted\document.pdf" --exported "D:\ApprovedExports\document.pdf"
+racket src/cli.rkt decrypt --in "C:\Encrypted\doc.docx" --out "D:\Recovered\doc.docx" --pad D:\keys\pad.json
+```
+
+The installer and portable package ship the desktop host only; the CLI is not yet packaged as an executable.
+
 ## Product design
 
 [Design specification](design/DESIGN.md) · [Prototype source](design/index.html) · [Website source](site/index.html)
