@@ -65,6 +65,9 @@
 (check-not-false (rivet:bytes->ed25519-public-key trust-root-bytes))
 (check-false (string=? upd:update-key-id ""))
 (check-true (string-prefix? upd:default-feed-url "https://"))
+;; The production feed is the download edge; GitHub is the fallback.
+(check-equal? upd:default-feed-url
+              "https://dl.jrtx.site/turlamai/fileboundary/releases/latest/download/update-stable.json")
 
 ;; ---------- operator settings store ----------
 
