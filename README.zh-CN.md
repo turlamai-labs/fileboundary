@@ -2,7 +2,7 @@
 
 Windows 原生文件诊断与授权文件恢复研究工具。本地优先，提供原生桌面界面及面向 Agent 的 CLI。
 
-[发布页](https://github.com/turlamai/fileboundary/releases) · [Windows CI](https://github.com/turlamai/fileboundary/actions/workflows/windows-core.yml) · Windows 10/11 x64
+[发布页](https://github.com/turlamai-labs/fileboundary/releases) · [Windows CI](https://github.com/turlamai-labs/fileboundary/actions/workflows/windows-core.yml) · Windows 10/11 x64
 
 [English](README.md) · **简体中文**
 
@@ -23,7 +23,7 @@ Windows 原生文件诊断与授权文件恢复研究工具。本地优先，提
 
 ## 安装
 
-在[发布页](https://github.com/turlamai/fileboundary/releases)查看可用 Windows x64 产物。主要安装方式规划为 MSI，便携包与源码包以实际发布为准。参阅 [Windows QA](docs/windows-qa.zh-CN.md) 与 [安装发布策略](docs/decisions/ADR-0010-windows-msi-install-face.md)。
+在[发布页](https://github.com/turlamai-labs/fileboundary/releases)查看可用 Windows x64 产物。主要安装方式规划为 MSI，便携包与源码包以实际发布为准。参阅 [Windows QA](docs/windows-qa.zh-CN.md) 与 [安装发布策略](docs/decisions/ADR-0010-windows-msi-install-face.md)。
 
 ## 面向 agent 的命令行
 

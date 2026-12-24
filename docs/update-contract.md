@@ -75,7 +75,7 @@ SHA-256-only `manifest.json` channel, which is retired.
 
 ## Release channel
 
-- Feed URL: `https://github.com/turlamai/fileboundary/releases/latest/download/update-stable.json`
+- Feed URL: `https://github.com/turlamai-labs/fileboundary/releases/latest/download/update-stable.json`
   (fetch); artifact URLs inside the manifest are pinned to the concrete
   release tag (immutable).
 - Single `stable` channel; staged rollout is supported by the pipeline

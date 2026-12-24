@@ -29,7 +29,7 @@ namespace mx = winrt::Microsoft::UI::Xaml;
 namespace mxc = winrt::Microsoft::UI::Xaml::Controls;
 
 constexpr wchar_t kReleasesUrl[] =
-    L"https://github.com/turlamai/fileboundary/releases";
+    L"https://github.com/turlamai-labs/fileboundary/releases";
 
 std::int64_t epoch_seconds() {
   FILETIME now{};

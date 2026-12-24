@@ -4,7 +4,7 @@
 
 ## Install and start
 
-Choose an available Windows x64 package from [Releases](https://github.com/turlamai/fileboundary/releases). Check the published checksum and release notes. Follow the installer instructions or extract the portable package and launch its documented executable. See [Windows QA](windows-qa.md).
+Choose an available Windows x64 package from [Releases](https://github.com/turlamai-labs/fileboundary/releases). Check the published checksum and release notes. Follow the installer instructions or extract the portable package and launch its documented executable. See [Windows QA](windows-qa.md).
 
 ## Inspect files
 
