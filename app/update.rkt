@@ -56,10 +56,10 @@
 ;; about trust changes, because the manifest signature and the artifact
 ;; SHA-256 are verified whichever host delivered the bytes.
 (define default-feed-url
-  "https://dl.jrtx.site/turlamai/fileboundary/releases/latest/download/update-stable.json")
+  "https://dl.jrtx.site/turlamai-labs/fileboundary/releases/latest/download/update-stable.json")
 
 (define github-feed-url
-  "https://github.com/turlamai/fileboundary/releases/latest/download/update-stable.json")
+  "https://github.com/turlamai-labs/fileboundary/releases/latest/download/update-stable.json")
 
 ;; ---- operator settings (per-user, never the install tree) ----
 

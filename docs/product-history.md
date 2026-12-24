@@ -14,14 +14,14 @@ Snapshot of the previous README; historical claims are not current acceptance ev
 
 ## Status
 
-**v0.2.0 released** — the adversarial recovery core is productized on the headless CLI ([release](https://github.com/turlamai/fileboundary/releases/tag/v0.2.0)). Three-layer accounting, per the engineering charter:
+**v0.2.0 released** — the adversarial recovery core is productized on the headless CLI ([release](https://github.com/turlamai-labs/fileboundary/releases/tag/v0.2.0)). Three-layer accounting, per the engineering charter:
 
 - **Shipped (v0.2.0)**: `decrypt` (wrapped OOXML reassembled with per-entry CRC verification; wrapped PDFs rebuilt with a semantic head at the original object offsets — so classic tables and compressed xref streams stay consistent — plus a full-document xref spot-check, and loss accounting that decodes the surviving xref stream when there is one: `headLost` names the objects the wrapper's head zone physically destroyed, `danglingRefs` names references no rebuilt object resolves, surfaced as an `unresolvedRefs` warning instead of a silent blank page), wrapped plain-zip archives (per-entry CRC verification, inner wrapped files decrypted in the same pass; zone damage is assessed per entry — a member whose local header fell in the wrapper's 512-byte zone but whose data survives past it is rebuilt from the central directory and recovered, genuinely destroyed content is reported as lost, never fabricated), `pad twin` (policy-pad recovery from one aligned plaintext/ciphertext pair), and the self-update channel (`update now` against GitHub Releases with authenticated private-asset access and guarded delta packages). The release ships the source distribution + manifest; a bare directory updates 0.0.0 → 0.2.0 through the live channel (end-to-end verified).
 - **Implemented and locally verified**: the full test suite (442 tests + JSON Schema contract validation) is green on Windows (the two symlink-fixture tests need an elevated shell or Windows Developer Mode to create their link fixtures), including end-to-end decryption of three pinned real specimens ([ADR-0007](../docs/decisions/ADR-0007-real-wrapped-decryption-fixtures.md)). CI runs the Racket core and WinUI host checks on every PR and on main.
-- **Release train** ([#9](https://github.com/turlamai/fileboundary/issues/9), [ADR-0008](../docs/decisions/ADR-0008-release-channel-and-self-update.md)): a tag-triggered [release workflow](../.github/workflows/release.yml) builds the portable package, the update-channel full package + `manifest.json`, a source tarball, `SHA256SUMS.txt` and per-file checksums, smoke-tests the artifacts (clean extraction, GUI boot probe, CLI envelopes, update-apply into a clean install root) and publishes the private release with English notes. Per ADR-0010 (revising ADR-0008) the **MSI is the primary install face**; the portable zip and the explicit self-update commands remain.
-- The GUI ships read-only scan, Filter Manager diagnostics, Check Export, the **Decrypt panel** and the **Pad Twin panel** over the same engine entries as the CLI ([#34](https://github.com/turlamai/fileboundary/issues/34), closed). Every path box accepts files via drag-and-drop as well as the browse dialog. In the Decrypt panel the generated `<name>_decrypted.<ext>` output follows its input: it is regenerated whenever the encrypted-input box changes — including being cleared — while an output path you typed yourself is kept.
+- **Release train** ([#9](https://github.com/turlamai-labs/fileboundary/issues/9), [ADR-0008](../docs/decisions/ADR-0008-release-channel-and-self-update.md)): a tag-triggered [release workflow](../.github/workflows/release.yml) builds the portable package, the update-channel full package + `manifest.json`, a source tarball, `SHA256SUMS.txt` and per-file checksums, smoke-tests the artifacts (clean extraction, GUI boot probe, CLI envelopes, update-apply into a clean install root) and publishes the private release with English notes. Per ADR-0010 (revising ADR-0008) the **MSI is the primary install face**; the portable zip and the explicit self-update commands remain.
+- The GUI ships read-only scan, Filter Manager diagnostics, Check Export, the **Decrypt panel** and the **Pad Twin panel** over the same engine entries as the CLI ([#34](https://github.com/turlamai-labs/fileboundary/issues/34), closed). Every path box accepts files via drag-and-drop as well as the browse dialog. In the Decrypt panel the generated `<name>_decrypted.<ext>` output follows its input: it is regenerated whenever the encrypted-input box changes — including being cleared — while an output path you typed yourself is kept.
 
-The historical C#/WinForms v0.1 is a reference prototype outside this repository, not the selected production architecture (see [Issue #1](https://github.com/turlamai/fileboundary/issues/1)).
+The historical C#/WinForms v0.1 is a reference prototype outside this repository, not the selected production architecture (see [Issue #1](https://github.com/turlamai-labs/fileboundary/issues/1)).
 
 ### Headless developer preview
 
@@ -31,7 +31,7 @@ The Windows core CI now also checks `version`, `scan`, `doctor` and `verify` aga
 
 ### Install (Windows)
 
-- **Installer (recommended)** — run `fileboundary-<version>-windows-x64.msi` from [Releases](https://github.com/turlamai/fileboundary/releases): streamlined per-machine install with one Start-menu shortcut, no forced desktop icon, and normal Windows elevation ([ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md)).
+- **Installer (recommended)** — run `fileboundary-<version>-windows-x64.msi` from [Releases](https://github.com/turlamai-labs/fileboundary/releases): streamlined per-machine install with one Start-menu shortcut, no forced desktop icon, and normal Windows elevation ([ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md)).
 - **Portable GUI (no prerequisites)** — download `fileboundary-<version>-windows-x64.zip`, unzip anywhere, and run `RivetHost.exe` (or `FileBoundary.cmd`); the `README.txt` inside explains the panels.
 - **Update channel** — an existing install moves to a new version with `update now` (or offline `update apply --package <zip> --manifest <manifest.json>`); installs live under `%LOCALAPPDATA%\FileBoundary\releases\<version>\`. The MSI is the primary install route per [ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md); the earlier no-MSI policy in ADR-0008 is superseded.
 - **Headless CLI** — requires Racket CS 9.3; use the source distribution (`FileBoundary-v<version>-source.tar.gz`).
@@ -58,7 +58,7 @@ Every command emits one versioned JSON envelope on stdout ([contract](../docs/cl
 
 Output is one JSON envelope; no file contents or full paths are emitted by default. Signatures are **not** proof of plaintext or restored data. `doctor` now provides a timestamped, bounded read-only Filter Manager inventory (fixed commands, 64 KiB/stream, 8 s timeout); `verify` now compares an **operator-provided authorized export** to the original source as a read-only evidence report; it does not create decrypted content or certify recovery. See [implementation limits](../docs/implementation-slice.md).
 
-The scanner rejects symbolic-link roots and skips linked leaf files/directories, recording skipped entries as a `partial` result. Explicit linked inputs return exit code `3` with a sanitized JSON `unsafeScanPath` error (also for `verify`); missing or inaccessible paths still return `runtimeError`. This is a path-level safeguard, **not** a guarantee against all Windows reparse-point types or concurrent link swaps; those remain open under [#10](https://github.com/turlamai/fileboundary/issues/10).
+The scanner rejects symbolic-link roots and skips linked leaf files/directories, recording skipped entries as a `partial` result. Explicit linked inputs return exit code `3` with a sanitized JSON `unsafeScanPath` error (also for `verify`); missing or inaccessible paths still return `runtimeError`. This is a path-level safeguard, **not** a guarantee against all Windows reparse-point types or concurrent link swaps; those remain open under [#10](https://github.com/turlamai-labs/fileboundary/issues/10).
 
 ### Authorized export verification (read-only preview)
 
@@ -92,14 +92,14 @@ FileBoundary exists to make this situation measurable and beatable: the owner st
 
 Planned scope — each capability lands through its tracked issue:
 
-1. **Analyze the encryption mechanism** — enumerate minifilters, filter-driver and service configuration, injected modules, hook heuristics, and file I/O behavior on probe files ([#3](https://github.com/turlamai/fileboundary/issues/3)).
+1. **Analyze the encryption mechanism** — enumerate minifilters, filter-driver and service configuration, injected modules, hook heuristics, and file I/O behavior on probe files ([#3](https://github.com/turlamai-labs/fileboundary/issues/3)).
 2. **Diagnose** — produce a machine-readable report of the active filter stack and per-process read/write behavior.
-3. **Inventory encrypted files** — batch-scan drives, classify files by encryption likelihood, record state, SHA-256 and format information ([#4](https://github.com/turlamai/fileboundary/issues/4)).
-4. **Recover — by any effective path, offline** — the T0 break productized: `decrypt` reassembles wrapped OOXML (docx/xlsx/pptx) with per-entry CRC verification and rebuilds wrapped PDFs (semantic head at the original object offsets + full-document xref spot-check) using the policy pad; `pad twin` recovers a policy pad from one aligned plaintext/ciphertext pair ([#5](https://github.com/turlamai/fileboundary/issues/5), [research program](../docs/adversarial-research.md)).
-5. **Verify integrity** — a recovered file is `verified` only after the full verification pipeline; a successful copy is not a successful decryption ([#5](https://github.com/turlamai/fileboundary/issues/5)).
+3. **Inventory encrypted files** — batch-scan drives, classify files by encryption likelihood, record state, SHA-256 and format information ([#4](https://github.com/turlamai-labs/fileboundary/issues/4)).
+4. **Recover — by any effective path, offline** — the T0 break productized: `decrypt` reassembles wrapped OOXML (docx/xlsx/pptx) with per-entry CRC verification and rebuilds wrapped PDFs (semantic head at the original object offsets + full-document xref spot-check) using the policy pad; `pad twin` recovers a policy pad from one aligned plaintext/ciphertext pair ([#5](https://github.com/turlamai-labs/fileboundary/issues/5), [research program](../docs/adversarial-research.md)).
+5. **Verify integrity** — a recovered file is `verified` only after the full verification pipeline; a successful copy is not a successful decryption ([#5](https://github.com/turlamai-labs/fileboundary/issues/5)).
 6. **Manage the recovery flow** — manifest-driven selection, per-attempt audit trail, reconciliation of recovered set against the manifest ([docs/recovery-workflow.md](../docs/recovery-workflow.md)).
-7. **Two front ends** — a native Windows GUI and a CLI that speaks a versioned JSON contract for agents and automation ([#7](https://github.com/turlamai/fileboundary/issues/7)).
-8. **Engineering rigor** — Windows CI, automated tests and bilingual documentation from day one ([#6](https://github.com/turlamai/fileboundary/issues/6), [#8](https://github.com/turlamai/fileboundary/issues/8)).
+7. **Two front ends** — a native Windows GUI and a CLI that speaks a versioned JSON contract for agents and automation ([#7](https://github.com/turlamai-labs/fileboundary/issues/7)).
+8. **Engineering rigor** — Windows CI, automated tests and bilingual documentation from day one ([#6](https://github.com/turlamai-labs/fileboundary/issues/6), [#8](https://github.com/turlamai-labs/fileboundary/issues/8)).
 9. **Self-update** — an Ed25519-signed release feed checked silently at launch (throttled, off-switchable), with consent-gated in-app download and install plus rollback on failure ([ADR-0011](../docs/decisions/ADR-0011-rivet-signed-update-pipeline.md)).
 
 ## Research mandate
@@ -149,15 +149,15 @@ The current experimental core and JSON CLI use **Racket**. The intended Windows-
 
 | Area | Issue | Status |
 |---|---|---|
-| Import and review the v0.1 prototype | [#1](https://github.com/turlamai/fileboundary/issues/1) | done (source audit in [docs/prototype-review.md](../docs/prototype-review.md)) |
-| Modular Windows application architecture | [#2](https://github.com/turlamai/fileboundary/issues/2) | done (engine/CLI/GUI split per [ADR-0002](../docs/decisions/adr-0002-prototype-stack.md)) |
-| Windows file encryption diagnostics | [#3](https://github.com/turlamai/fileboundary/issues/3) | core shipped (`doctor`); driver/service/module inspection planned |
-| Encrypted file inventory and classification | [#4](https://github.com/turlamai/fileboundary/issues/4) | core shipped (`scan`); persistent manifest planned |
-| File recovery and verification | [#5](https://github.com/turlamai/fileboundary/issues/5) | core shipped (T0 decrypt + per-entry verification; [research program](../docs/adversarial-research.md)) |
-| Windows CI and automated tests | [#6](https://github.com/turlamai/fileboundary/issues/6) | done (workflows live; runner temporarily blocked by account billing) |
-| Versioned JSON CLI contract | [#7](https://github.com/turlamai/fileboundary/issues/7) | done (schemas + [CI contract gate](../contracts/command-data-v1.schema.json)) |
-| Bilingual documentation | [#8](https://github.com/turlamai/fileboundary/issues/8) | done (README mirror + ADR/decision records) |
-| Windows release train (MSI + portable) | [#9](https://github.com/turlamai/fileboundary/issues/9), [#42](https://github.com/turlamai/fileboundary/issues/42) | release workflow + smoke live (tag-triggered); MSI install face per [ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md) rides the next version |
+| Import and review the v0.1 prototype | [#1](https://github.com/turlamai-labs/fileboundary/issues/1) | done (source audit in [docs/prototype-review.md](../docs/prototype-review.md)) |
+| Modular Windows application architecture | [#2](https://github.com/turlamai-labs/fileboundary/issues/2) | done (engine/CLI/GUI split per [ADR-0002](../docs/decisions/adr-0002-prototype-stack.md)) |
+| Windows file encryption diagnostics | [#3](https://github.com/turlamai-labs/fileboundary/issues/3) | core shipped (`doctor`); driver/service/module inspection planned |
+| Encrypted file inventory and classification | [#4](https://github.com/turlamai-labs/fileboundary/issues/4) | core shipped (`scan`); persistent manifest planned |
+| File recovery and verification | [#5](https://github.com/turlamai-labs/fileboundary/issues/5) | core shipped (T0 decrypt + per-entry verification; [research program](../docs/adversarial-research.md)) |
+| Windows CI and automated tests | [#6](https://github.com/turlamai-labs/fileboundary/issues/6) | done (workflows live; runner temporarily blocked by account billing) |
+| Versioned JSON CLI contract | [#7](https://github.com/turlamai-labs/fileboundary/issues/7) | done (schemas + [CI contract gate](../contracts/command-data-v1.schema.json)) |
+| Bilingual documentation | [#8](https://github.com/turlamai-labs/fileboundary/issues/8) | done (README mirror + ADR/decision records) |
+| Windows release train (MSI + portable) | [#9](https://github.com/turlamai-labs/fileboundary/issues/9), [#42](https://github.com/turlamai-labs/fileboundary/issues/42) | release workflow + smoke live (tag-triggered); MSI install face per [ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md) rides the next version |
 
 ## Development
 

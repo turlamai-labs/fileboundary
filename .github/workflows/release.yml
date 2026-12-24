@@ -48,7 +48,7 @@ jobs:
       - name: Install pinned Rivet v0.14.0
         shell: pwsh
         run: |
-          raco pkg install --auto --no-docs 'https://github.com/turlamai/rivet.git#c1f0d921e2136c0cfb2c1c1f6d273f2b26222a19'
+          raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#c1f0d921e2136c0cfb2c1c1f6d273f2b26222a19'
           if ($LASTEXITCODE -ne 0) { throw "Rivet installation failed" }
 
       # rivet's MSI builder drives WiX 5 (the 7.x line aborts with WIX7015
@@ -158,7 +158,7 @@ jobs:
             --version $env:VERSION `
             --build 1 `
             --channel stable `
-            --base-url "https://dl.jrtx.site/turlamai/fileboundary/releases/download/v$($env:VERSION)" `
+            --base-url "https://dl.jrtx.site/turlamai-labs/fileboundary/releases/download/v$($env:VERSION)" `
             --key-id fileboundary-2026-12 `
             --private-key "${{ env.RIVET_UPDATE_KEY_DER }}" `
             --public-key "${{ env.RIVET_UPDATE_PUBLIC_DER }}" `
@@ -177,7 +177,7 @@ jobs:
             --public-key "${{ env.RIVET_UPDATE_PUBLIC_DER }}" `
             --key-id fileboundary-2026-12 `
             --application-id dev.turlamai.fileboundary `
-            --base-url "https://dl.jrtx.site/turlamai/fileboundary/releases/download/v$($env:VERSION)" `
+            --base-url "https://dl.jrtx.site/turlamai-labs/fileboundary/releases/download/v$($env:VERSION)" `
             --dir dist/release `
             --require windows:x64:msi --require windows:x64:zip
           if ($LASTEXITCODE -ne 0) { throw "signed update manifest parity check failed" }

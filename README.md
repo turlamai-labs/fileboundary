@@ -2,7 +2,7 @@
 
 Windows-native file diagnostics and authorized file-recovery research. Local-first, with a native desktop interface and an agent-friendly CLI.
 
-[Releases](https://github.com/turlamai/fileboundary/releases) · [Windows CI](https://github.com/turlamai/fileboundary/actions/workflows/windows-core.yml) · Windows 10/11 x64
+[Releases](https://github.com/turlamai-labs/fileboundary/releases) · [Windows CI](https://github.com/turlamai-labs/fileboundary/actions/workflows/windows-core.yml) · Windows 10/11 x64
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -23,7 +23,7 @@ Use only on systems you own and administer. Preserve original files. A recognize
 
 ## Install
 
-Check [Releases](https://github.com/turlamai/fileboundary/releases) for available Windows x64 assets. The intended primary installer is MSI; portable packages and source distributions depend on the release. See [Windows QA](docs/windows-qa.md) and [release policy](docs/decisions/ADR-0010-windows-msi-install-face.md).
+Check [Releases](https://github.com/turlamai-labs/fileboundary/releases) for available Windows x64 assets. The intended primary installer is MSI; portable packages and source distributions depend on the release. See [Windows QA](docs/windows-qa.md) and [release policy](docs/decisions/ADR-0010-windows-msi-install-face.md).
 
 ## Command line for agents
 

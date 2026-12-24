@@ -67,7 +67,7 @@
 (check-true (string-prefix? upd:default-feed-url "https://"))
 ;; The production feed is the download edge; GitHub is the fallback.
 (check-equal? upd:default-feed-url
-              "https://dl.jrtx.site/turlamai/fileboundary/releases/latest/download/update-stable.json")
+              "https://dl.jrtx.site/turlamai-labs/fileboundary/releases/latest/download/update-stable.json")
 
 ;; ---------- operator settings store ----------
 

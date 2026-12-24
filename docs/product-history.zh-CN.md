@@ -12,18 +12,18 @@
 
 ## 状态
 
-**v0.2.0 已发布** —— 对抗恢复核心已在无界面 CLI 上产品化（[发布页](https://github.com/turlamai/fileboundary/releases/tag/v0.2.0)）。按工程宪章的三层如实记账：
+**v0.2.0 已发布** —— 对抗恢复核心已在无界面 CLI 上产品化（[发布页](https://github.com/turlamai-labs/fileboundary/releases/tag/v0.2.0)）。按工程宪章的三层如实记账：
 
 - **已发布（v0.2.0）**：`decrypt`（封装 OOXML 逐条目 CRC 验证重组；封装 PDF 语义头按对象原始偏移重建——经典表与压缩 xref 流条目保持一致——并做全文档 xref 抽查；损失清点在幸存 xref 流可解时读取权威对象清单——`headLost` 列出被壳头部区物理摧毁的对象，`danglingRefs` 列出无任何重建对象可解析的悬空引用，非空时以 `unresolvedRefs` 告警暴露，绝不静默产出空白页）、wrapped 普通 zip 档案（逐条目 CRC 验证，内部带壳文件同一遍解密；按条目评估壳区损伤——本地头落在壳区 512 字节内但数据区完好越过壳区的成员，从中心目录重建并恢复，字节确实无处存在的条目以 lostEntries 报告、绝不伪造）、`pad twin`（一对对齐明文/密文恢复策略 pad）、以及自更新通道（`update now` 对接 GitHub Releases，支持私有资产认证与带守卫的增量包）。发布物含源码分发 + manifest；空目录经线上通道 0.0.0 → 0.2.0 已端到端验证。
 - **已实现、本机已验证**：完整测试套件（442 项 + JSON Schema 契约校验）在 Windows 全绿（两个符号链接 fixture 测试需要提权 shell 或 Windows 开发人员模式才能创建链接），含三个 pin 定真实样本的端到端解密（[ADR-0007](../docs/decisions/ADR-0007-real-wrapped-decryption-fixtures.md)）。CI 在每个 PR 与 main 上运行 Racket 核心与 WinUI 宿主检查。
-- **发布列车**（[#9](https://github.com/turlamai/fileboundary/issues/9)、[ADR-0008](../docs/decisions/ADR-0008-release-channel-and-self-update.md)）：打 tag 触发 [release 工作流](../.github/workflows/release.yml)，构建便携包、自更新全量包 + `manifest.json`、源码包、`SHA256SUMS.txt` 与逐文件校验和，对产物做冒烟（净目录解压、GUI 启动探针、CLI 信封、净安装根 update-apply），并以英文说明发布私有 Release。按 ADR-0010（修订 ADR-0008），**MSI 为主要安装面**；便携 zip 与显式自更新命令继续保留。
-- GUI 已带只读扫描、过滤驱动诊断、Check Export、**Decrypt 解密面板**与 **Pad Twin 面板**，全部走与 CLI 相同的引擎入口（[#34](https://github.com/turlamai/fileboundary/issues/34)，已关闭）。每个路径输入框既支持浏览选择，也支持直接拖入文件。解密面板自动生成的 `<原名>_decrypted.<扩展名>` 输出路径跟随输入：加密输入框每次变化（包括清空）都会重新生成；你手动改过的输出路径会保留。
+- **发布列车**（[#9](https://github.com/turlamai-labs/fileboundary/issues/9)、[ADR-0008](../docs/decisions/ADR-0008-release-channel-and-self-update.md)）：打 tag 触发 [release 工作流](../.github/workflows/release.yml)，构建便携包、自更新全量包 + `manifest.json`、源码包、`SHA256SUMS.txt` 与逐文件校验和，对产物做冒烟（净目录解压、GUI 启动探针、CLI 信封、净安装根 update-apply），并以英文说明发布私有 Release。按 ADR-0010（修订 ADR-0008），**MSI 为主要安装面**；便携 zip 与显式自更新命令继续保留。
+- GUI 已带只读扫描、过滤驱动诊断、Check Export、**Decrypt 解密面板**与 **Pad Twin 面板**，全部走与 CLI 相同的引擎入口（[#34](https://github.com/turlamai-labs/fileboundary/issues/34)，已关闭）。每个路径输入框既支持浏览选择，也支持直接拖入文件。解密面板自动生成的 `<原名>_decrypted.<扩展名>` 输出路径跟随输入：加密输入框每次变化（包括清空）都会重新生成；你手动改过的输出路径会保留。
 
-既有 C#/WinForms v0.1 仅是仓库外的参考原型，并非正式技术选型（见 [Issue #1](https://github.com/turlamai/fileboundary/issues/1)）。
+既有 C#/WinForms v0.1 仅是仓库外的参考原型，并非正式技术选型（见 [Issue #1](https://github.com/turlamai-labs/fileboundary/issues/1)）。
 
 ### Windows 安装
 
-- **安装器（推荐）**——运行 [Releases](https://github.com/turlamai/fileboundary/releases) 中的 `fileboundary-<version>-windows-x64.msi`：全机安装，自动创建开始菜单与桌面快捷方式（[ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md)）。
+- **安装器（推荐）**——运行 [Releases](https://github.com/turlamai-labs/fileboundary/releases) 中的 `fileboundary-<version>-windows-x64.msi`：全机安装，自动创建开始菜单与桌面快捷方式（[ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md)）。
 - **便携 GUI（零依赖）**——下载 `fileboundary-<version>-windows-x64.zip` 解压到任意目录，运行 `RivetHost.exe`（或 `FileBoundary.cmd`）；包内 `README.txt` 说明各面板用途。
 - **更新通道**——已有安装用 `update now` 升级（或离线 `update apply --package <zip> --manifest <manifest.json>`）；安装位于 `%LOCALAPPDATA%\FileBoundary\releases\<version>\`。按 [ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md) MSI 为主要安装面，便携 zip 继续提供。
 - **无头 CLI**——需要 Racket CS 9.3；使用源码发行档（`FileBoundary-v<version>-source.tar.gz`）。
@@ -48,7 +48,7 @@ racket src/cli.rkt update now
 
 每条命令向标准输出写一个版本化 JSON envelope（[契约](../docs/cli-contract.md)）；机器可读输出即规范接口。
 
-扫描器会拒绝符号链接形式的扫描根路径，跳过目录中的文件/目录符号链接，并将跳过情况报告为 `partial`。显式传入含符号链接的路径（包括 `verify` 的输入）会返回退出码 `3` 和不泄露路径的 JSON 错误码 `unsafeScanPath`；路径不存在或无权访问仍返回 `runtimeError`。这只是路径级防护，**尚不能**保证覆盖所有 Windows 重解析点或并发替换链接的竞态；后续由 [#10](https://github.com/turlamai/fileboundary/issues/10) 跟进。
+扫描器会拒绝符号链接形式的扫描根路径，跳过目录中的文件/目录符号链接，并将跳过情况报告为 `partial`。显式传入含符号链接的路径（包括 `verify` 的输入）会返回退出码 `3` 和不泄露路径的 JSON 错误码 `unsafeScanPath`；路径不存在或无权访问仍返回 `runtimeError`。这只是路径级防护，**尚不能**保证覆盖所有 Windows 重解析点或并发替换链接的竞态；后续由 [#10](https://github.com/turlamai-labs/fileboundary/issues/10) 跟进。
 
 ### 授权导出验证（只读预览）
 
@@ -82,14 +82,14 @@ FileBoundary 的目标是让这一局面变得可度量、可破解：所有者�
 
 规划范围——每项能力都通过对应 issue 落地：
 
-1. **分析加密机制** —— 枚举 minifilter、过滤驱动与服务配置、注入模块、hook 启发式检测，以及探针文件上的 I/O 行为（[#3](https://github.com/turlamai/fileboundary/issues/3)）。
+1. **分析加密机制** —— 枚举 minifilter、过滤驱动与服务配置、注入模块、hook 启发式检测，以及探针文件上的 I/O 行为（[#3](https://github.com/turlamai-labs/fileboundary/issues/3)）。
 2. **诊断** —— 输出机器可读的报告：当前过滤栈与各进程的读写行为。
-3. **盘点加密文件** —— 批量扫描磁盘，按加密可能性分类，记录文件状态、SHA-256 与格式信息（[#4](https://github.com/turlamai/fileboundary/issues/4)）。
-4. **恢复——不设渠道限制、全程离线** —— T0 破密已产品化：`decrypt` 用策略 pad 重构封装的 OOXML（docx/xlsx/pptx，逐条目 CRC 验证）与封装的 PDF（语义头按原始偏移重建 + 全文档 xref 抽查 + 幸存 xref 流损失清点 headLost/danglingRefs）；`pad twin` 从一对对齐的明文/密文恢复策略 pad（[#5](https://github.com/turlamai/fileboundary/issues/5)、[研究纲领](../docs/adversarial-research.md)）。
-5. **验证完整性** —— 恢复文件只有通过完整验证管线才可标记 `verified`；复制成功不等于解密成功（[#5](https://github.com/turlamai/fileboundary/issues/5)）。
+3. **盘点加密文件** —— 批量扫描磁盘，按加密可能性分类，记录文件状态、SHA-256 与格式信息（[#4](https://github.com/turlamai-labs/fileboundary/issues/4)）。
+4. **恢复——不设渠道限制、全程离线** —— T0 破密已产品化：`decrypt` 用策略 pad 重构封装的 OOXML（docx/xlsx/pptx，逐条目 CRC 验证）与封装的 PDF（语义头按原始偏移重建 + 全文档 xref 抽查 + 幸存 xref 流损失清点 headLost/danglingRefs）；`pad twin` 从一对对齐的明文/密文恢复策略 pad（[#5](https://github.com/turlamai-labs/fileboundary/issues/5)、[研究纲领](../docs/adversarial-research.md)）。
+5. **验证完整性** —— 恢复文件只有通过完整验证管线才可标记 `verified`；复制成功不等于解密成功（[#5](https://github.com/turlamai-labs/fileboundary/issues/5)）。
 6. **管理恢复流程** —— 基于 manifest 的选择、每次尝试的审计记录、恢复集合与 manifest 的对账（[docs/recovery-workflow.md](../docs/recovery-workflow.md)）。
-7. **两个前端** —— 原生 Windows GUI，以及为 agent 与自动化提供版本化 JSON 契约的 CLI（[#7](https://github.com/turlamai/fileboundary/issues/7)）。
-8. **工程严谨性** —— Windows CI、自动化测试与双语文档从第一天建立（[#6](https://github.com/turlamai/fileboundary/issues/6)、[#8](https://github.com/turlamai/fileboundary/issues/8)）。
+7. **两个前端** —— 原生 Windows GUI，以及为 agent 与自动化提供版本化 JSON 契约的 CLI（[#7](https://github.com/turlamai-labs/fileboundary/issues/7)）。
+8. **工程严谨性** —— Windows CI、自动化测试与双语文档从第一天建立（[#6](https://github.com/turlamai-labs/fileboundary/issues/6)、[#8](https://github.com/turlamai-labs/fileboundary/issues/8)）。
 9. **在线更新** —— Ed25519 签名发布 feed，启动静默检查（节流、可关闭），确认后在应用内下载安装，失败自动回滚（[ADR-0011](../docs/decisions/ADR-0011-rivet-signed-update-pipeline.md)）。
 
 ## 研究纲领
@@ -139,15 +139,15 @@ GUI 能做的，CLI 都能做——agent 对等是架构不变式，不是可选
 
 | 领域 | Issue | 状态 |
 |---|---|---|
-| 导入并审查 v0.1 原型 | [#1](https://github.com/turlamai/fileboundary/issues/1) | 完成（[docs/prototype-review.md](../docs/prototype-review.md)） |
-| 模块化 Windows 应用架构 | [#2](https://github.com/turlamai/fileboundary/issues/2) | 完成（引擎/CLI/GUI 分层，[ADR-0002](../docs/decisions/adr-0002-prototype-stack.md)） |
-| Windows 文件加密诊断 | [#3](https://github.com/turlamai/fileboundary/issues/3) | 核心已发布（`doctor`）；驱动/服务/模块检查规划中 |
-| 加密文件盘点与分类 | [#4](https://github.com/turlamai/fileboundary/issues/4) | 核心已发布（`scan`）；持久化清单规划中 |
-| 文件恢复与验证 | [#5](https://github.com/turlamai/fileboundary/issues/5) | 核心已发布（T0 解密 + 逐条目验证，[研究纲领](../docs/adversarial-research.md)） |
-| Windows CI 与自动化测试 | [#6](https://github.com/turlamai/fileboundary/issues/6) | 完成（工作流已上线；runner 暂被账单阻塞） |
-| 版本化 JSON CLI 契约 | [#7](https://github.com/turlamai/fileboundary/issues/7) | 完成（schema + [CI 契约门禁](../contracts/command-data-v1.schema.json)） |
-| 双语文档 | [#8](https://github.com/turlamai/fileboundary/issues/8) | 完成（README 镜像 + ADR 决策记录） |
-| Windows 发布列车（MSI + 便携包） | [#9](https://github.com/turlamai/fileboundary/issues/9)、[#42](https://github.com/turlamai/fileboundary/issues/42) | release 工作流 + 冒烟已上线（tag 触发）；MSI 安装面见 [ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md)，随下一版本生效 |
+| 导入并审查 v0.1 原型 | [#1](https://github.com/turlamai-labs/fileboundary/issues/1) | 完成（[docs/prototype-review.md](../docs/prototype-review.md)） |
+| 模块化 Windows 应用架构 | [#2](https://github.com/turlamai-labs/fileboundary/issues/2) | 完成（引擎/CLI/GUI 分层，[ADR-0002](../docs/decisions/adr-0002-prototype-stack.md)） |
+| Windows 文件加密诊断 | [#3](https://github.com/turlamai-labs/fileboundary/issues/3) | 核心已发布（`doctor`）；驱动/服务/模块检查规划中 |
+| 加密文件盘点与分类 | [#4](https://github.com/turlamai-labs/fileboundary/issues/4) | 核心已发布（`scan`）；持久化清单规划中 |
+| 文件恢复与验证 | [#5](https://github.com/turlamai-labs/fileboundary/issues/5) | 核心已发布（T0 解密 + 逐条目验证，[研究纲领](../docs/adversarial-research.md)） |
+| Windows CI 与自动化测试 | [#6](https://github.com/turlamai-labs/fileboundary/issues/6) | 完成（工作流已上线；runner 暂被账单阻塞） |
+| 版本化 JSON CLI 契约 | [#7](https://github.com/turlamai-labs/fileboundary/issues/7) | 完成（schema + [CI 契约门禁](../contracts/command-data-v1.schema.json)） |
+| 双语文档 | [#8](https://github.com/turlamai-labs/fileboundary/issues/8) | 完成（README 镜像 + ADR 决策记录） |
+| Windows 发布列车（MSI + 便携包） | [#9](https://github.com/turlamai-labs/fileboundary/issues/9)、[#42](https://github.com/turlamai-labs/fileboundary/issues/42) | release 工作流 + 冒烟已上线（tag 触发）；MSI 安装面见 [ADR-0010](../docs/decisions/ADR-0010-windows-msi-install-face.md)，随下一版本生效 |
 
 ## 开发
 
