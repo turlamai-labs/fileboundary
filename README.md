@@ -10,7 +10,7 @@ Recovers files locked by enterprise transparent-encryption DLP (minifilter drive
 
 [User guide](docs/USER-GUIDE.md) · [中文使用指南](docs/USER-GUIDE.zh-CN.md)
 
-Use only on systems you own and administer. Preserve original files. A recognized file signature or export comparison is not proof of recovery.
+Use only on systems you own and administer. Preserve original files. Recognising a file signature, or copying a file out through the encrypting application, is not proof of recovery; only a byte-for-byte match against a known-good original counts.
 
 ## Features
 
