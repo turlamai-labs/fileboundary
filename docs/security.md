@@ -4,7 +4,7 @@ This document defines the authorization basis of FileBoundary, the technique sco
 
 ## Authorization basis
 
-The operator is the machine owner, with administrator rights, recovering access to their own files on a machine they own and administer. The **product** is published under the README licence (free for personal use on machines the owner administers); the **research** — real samples, extracted key material, decryptors and bypass tooling — is never published or distributed ([ADR-0001](decisions/ADR-0001-project-scope-and-boundaries.md)).
+The operator is the machine owner, with administrator rights, recovering access to their own files on a machine they own and administer. That ownership is the entire authorization basis: the repository is public under the README licence (free for personal use on machines the owner administers), and nothing in this model depends on the code being hidden ([ADR-0012](decisions/ADR-0012-public-product.md)).
 
 Two containment rules follow from this basis and are not negotiable:
 

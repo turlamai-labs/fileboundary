@@ -4,7 +4,7 @@
 
 ## 下载与启动
 
-1. 用有权访问 `turlamai-labs/fileboundary` 私有仓库的账号登录 GitHub。
+1. 用 GitHub 账号登录（仓库公开，读取 Actions 产物不需要额外权限）。
 2. 打开 [Windows GUI 构建工作流](https://github.com/turlamai-labs/fileboundary/actions/workflows/windows-gui.yml)。
 3. 选择最新的 **main 分支且结果为绿色 Success** 的运行，在页面底部 **Artifacts** 下载 `FileBoundary-Windows-x64-dev`。功能分支产物只用于 PR 审查。
 4. 将 ZIP **全部解压**到本地文件夹，例如 `D:\Tools\FileBoundary`。必须保留 `runtime/`、`res/`、DLL 和 `RivetHost.exe` 的完整目录结构，不要在压缩包内直接双击。

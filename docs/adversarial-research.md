@@ -10,7 +10,7 @@ Success is defined by the verification pipeline ([security.md](security.md#integ
 
 ## Ground rules (short)
 
-- Operator-owned machine only; private repository; nothing published.
+- Operator-owned machine only; recovered output, key material and bypass tooling stay under operator control.
 - Originals default read-only. State-mutating experiments follow the gated protocol ([security.md](security.md#technique-scope)): recorded plan → copies first → post-verification → audit trail.
 - Every experiment = written hypothesis + minimal repro + measured evidence + artifact hashes. A negative result is a result: it is recorded and linked from the track, never silently dropped.
 - Findings become engine recovery adapters only after their output passes the verification pipeline.

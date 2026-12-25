@@ -21,10 +21,11 @@ Significant decisions for FileBoundary are recorded here as short, numbered docu
 
 | ADR | Title | Status |
 |---|---|---|
-| [ADR-0001](ADR-0001-project-scope-and-boundaries.md) | Project scope and boundaries | Accepted (boundary clauses superseded by ADR-0006) |
+| [ADR-0001](ADR-0001-project-scope-and-boundaries.md) | Project scope and boundaries | Accepted (clause 1 superseded by ADR-0012; clause 4 by ADR-0006) |
 | [ADR-0003](ADR-0003-real-encrypted-sample-exception.md) | Historical one-time personal specimen exception | Archived: retired from HEAD by ADR-0005; history purge pending |
 | [ADR-0004](ADR-0004-real-sample-twin-pair-and-deferred-removal.md) | Controlled encrypted/plaintext twin pair | Accepted |
 | [ADR-0005](ADR-0005-personal-pdf-removed-from-head.md) | Remove prior personal specimen from active tree | Accepted; history purge pending (#23) |
 | [ADR-0006](ADR-0006-adversarial-recovery-mandate.md) | Adversarial recovery mandate — technique prohibitions lifted, scope and evidence rules fixed | Accepted |
 | [ADR-0007](ADR-0007-real-wrapped-decryption-fixtures.md) | Real wrapped specimens admitted as decryption test fixtures (supersedes ADR-0005 removal) | Accepted |
 | ADR-0002 | Technology stack (pending prototype review) | Proposed placeholder — see [#2](https://github.com/turlamai-labs/fileboundary/issues/2) |
+| [ADR-0012](ADR-0012-public-product.md) | Published product — public repository, README licence, research material withheld | Accepted (supersedes ADR-0001 clause 1) |
