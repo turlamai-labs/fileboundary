@@ -12,6 +12,8 @@ Recovers files locked by enterprise transparent-encryption DLP (minifilter drive
 
 Use only on systems you own and administer. Preserve original files. Recognising a file signature, or copying a file out through the encrypting application, is not proof of recovery; only a byte-for-byte match against a known-good original counts.
 
+**FileBoundary does not extract keys.** It uses only key material you already hold and are authorised to use, and tells you when key material is missing instead of looking for it.
+
 ## Features
 
 - Read-only inventory that tells you which files are encrypted and by which filter driver.
