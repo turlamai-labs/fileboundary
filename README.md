@@ -23,7 +23,7 @@ Use only on systems you own and administer. Preserve original files. Recognising
 
 ## Install
 
-Check [Releases](https://github.com/turlamai-labs/fileboundary/releases) for available Windows x64 assets. The intended primary installer is MSI; portable packages and source distributions depend on the release. See [Windows QA](docs/windows-qa.md) and [release policy](docs/decisions/ADR-0010-windows-msi-install-face.md).
+The MSI is the primary installer and ships with every tagged release, alongside a portable zip and the source archive; checksums are in `SHA256SUMS.txt`. Take the [latest release](https://github.com/turlamai-labs/fileboundary/releases/latest) or pin a version from [Releases](https://github.com/turlamai-labs/fileboundary/releases). The CLI is source-run for now. See [Windows QA](docs/windows-qa.md) and [release policy](docs/decisions/ADR-0010-windows-msi-install-face.md).
 
 ## Command line for agents
 
