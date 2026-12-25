@@ -99,7 +99,7 @@ All outputs are written to operator-designated locations outside the repository.
 
 Use Racket FFI or fixed bounded read-only diagnostics for Windows integration where reliable; isolate necessary Win32/COM functionality into narrow native user-mode modules when the real API/ABI warrants it. Do not introduce a kernel driver merely to read the filter stack.
 
-The original C#/WinForms v0.1 source is a reference prototype, **not** the selected implementation stack. The actual stack, native interoperability and deployment trade-offs remain **proposed** in [ADR-0002](decisions/adr-0002-prototype-stack.md) until Windows spikes, CLI/engine tests and package verification exist. Reusable Windows diagnostic/format libraries may be considered for Racket Package Catalog **only after** tests, API review and separate owner approval. No public publication is authorized by this proposal.
+The original C#/WinForms v0.1 source is a reference prototype, **not** the selected implementation stack. The actual stack, native interoperability and deployment trade-offs remain **proposed** in [ADR-0002](decisions/adr-0002-prototype-stack.md) until Windows spikes, CLI/engine tests and package verification exist. Reusable Windows diagnostic/format libraries may be considered for Racket Package Catalog **only after** tests, API review and separate owner approval; publishing them is a separate owner decision.
 
 ## Failure posture
 

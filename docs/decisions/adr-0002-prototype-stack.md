@@ -12,7 +12,7 @@ The owner's desired implementation prioritizes **Racket**, preferably the existi
 - [Rivet](https://github.com/turlamai-labs/rivet): Racket backend and a native Windows **WinUI 3** front end with typed RPC.
 - [Glaze](https://github.com/turlamai-labs/glaze): Racket backend, Windows **WebView2** interface, typed API bridge and scoped capabilities.
 
-The product is Windows-only, local-first, agent-native, read-only by default and intended for personal internal use; **no product website** is required. The owner is willing to use a second language where real platform constraints justify it, and favors extracting reusable Racket libraries for possible Racket Package Catalog submission.
+The product is Windows-only, local-first, agent-native, read-only by default and intended for personal use; the product website came later ([ADR-0012](ADR-0012-public-product.md)). The owner is willing to use a second language where real platform constraints justify it, and favors extracting reusable Racket libraries for possible Racket Package Catalog submission.
 
 ## Candidate architecture (proposal, not implementation)
 
