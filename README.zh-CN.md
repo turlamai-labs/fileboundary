@@ -23,7 +23,7 @@
 
 ## 安装
 
-在[发布页](https://github.com/turlamai-labs/fileboundary/releases)查看可用 Windows x64 产物。主要安装方式规划为 MSI，便携包与源码包以实际发布为准。参阅 [Windows QA](docs/windows-qa.zh-CN.md) 与 [安装发布策略](docs/decisions/ADR-0010-windows-msi-install-face.md)。
+MSI 是主要安装方式，随每个带 tag 的版本发布，同时提供便携 zip 与源码包，校验值见 `SHA256SUMS.txt`。可下载[最新版本](https://github.com/turlamai-labs/fileboundary/releases/latest)，或在[发布页](https://github.com/turlamai-labs/fileboundary/releases)固定版本。CLI 目前从源码运行。参阅 [Windows QA](docs/windows-qa.zh-CN.md) 与 [安装发布策略](docs/decisions/ADR-0010-windows-msi-install-face.md)。
 
 ## 面向 agent 的命令行
 
