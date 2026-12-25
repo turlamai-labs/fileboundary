@@ -1,6 +1,6 @@
 # FileBoundary
 
-Windows 原生文件诊断与授权文件恢复研究工具。本地优先，提供原生桌面界面及面向 Agent 的 CLI。
+把被企业透明加密（minifilter DLP 驱动）锁住的存量文件还原成明文：识别哪些文件被加密、用密钥材料离线解密、逐文件校验还原结果与原文一致。本地优先，提供原生桌面界面及面向 Agent 的 CLI。
 
 [发布页](https://github.com/turlamai-labs/fileboundary/releases) · [Windows CI](https://github.com/turlamai-labs/fileboundary/actions/workflows/windows-core.yml) · Windows 10/11 x64
 
@@ -14,10 +14,10 @@ Windows 原生文件诊断与授权文件恢复研究工具。本地优先，提
 
 ## 核心功能
 
-- 只读文件清点与分类。
+- 只读清点，告诉你哪些文件被加密、由哪个过滤驱动加密。
 - Windows 过滤驱动诊断，明确报告不完整结果及权限限制。
-- 授权导出文件比对与证据报告。
-- 授权恢复研究面板，遵循现有安全模型及格式限制。
+- 用密钥材料（pad 文件）离线解密，把明文写到指定目录。
+- 每个还原文件与已知明文原件逐字节比对，并出具证据报告。
 - 版本化 JSON CLI 与本地 Windows GUI。
 - 版本检查及签名更新基础设施，实际发布状态见相关文档。
 
