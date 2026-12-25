@@ -59,4 +59,4 @@ Read [AGENTS.md](AGENTS.md). Changes go through PRs and CI; interactive Windows 
 
 ## License
 
-Proprietary, internal use only. No license is granted. The product website does not grant redistribution rights.
+Proprietary. Free for personal use on machines you own and administer. Decryption needs key material you already hold; FileBoundary does not obtain keys for you. Redistribution, resale and commercial use require written permission. No source licence is granted.
