@@ -1,6 +1,6 @@
 # FileBoundary
 
-Windows-native file diagnostics and authorized file-recovery research. Local-first, with a native desktop interface and an agent-friendly CLI.
+Recovers files locked by enterprise transparent-encryption DLP (minifilter drivers). It identifies which files are encrypted, decrypts them offline with your own key material, and verifies every restored file byte for byte. Local-first, with a native desktop interface and an agent-friendly CLI.
 
 [Releases](https://github.com/turlamai-labs/fileboundary/releases) · [Windows CI](https://github.com/turlamai-labs/fileboundary/actions/workflows/windows-core.yml) · Windows 10/11 x64
 
@@ -14,10 +14,10 @@ Use only on systems you own and administer. Preserve original files. A recognize
 
 ## Features
 
-- Read-only file inventory and classification.
+- Read-only inventory that tells you which files are encrypted and by which filter driver.
 - Windows filter-driver diagnostics, with explicit incomplete and permission-limited results.
-- Authorized export comparison and evidence reporting.
-- Research panels for authorized recovery, subject to the existing security model and format limitations.
+- Offline decryption with your key material (pad file), writing plaintext to a directory you choose.
+- Byte-for-byte verification of each restored file against a known-good original, with an evidence report.
 - Versioned JSON CLI and a local Windows GUI.
 - Release checking and signed update infrastructure; see the documented release status.
 
