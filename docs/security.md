@@ -24,8 +24,6 @@ Per [ADR-0006](decisions/ADR-0006-adversarial-recovery-mandate.md), there are **
 | Probe or modify protection driver/service state (unload, patch, reconfigure) | In scope, **gated** |
 | Export/decrypt via vendor-sanctioned mechanisms | In scope — cheapest legitimate path, always tried first when available |
 
-**Product boundary — the shipped product does not extract keys.** The table above describes what may be studied on the operator's own machine; it does not describe what ships. The engine consumes key material the user already holds and is authorised to use (the pad file). It never extracts, derives or hunts for keys, and when key material is missing it reports the gap instead of trying to obtain it. Keys recovered during research stay research artefacts and never enter product code or installers; shipping any form of key acquisition needs a new ADR and an owner decision.
-
 The one gated row exists for data protection, not technique restriction. Mutating protection-system state is dangerous in a transparent-encryption environment: a filter that decrypts on read can also encrypt on write, and a half-tampered stack is exactly the state that corrupts files. A state-mutating experiment requires, in order:
 
 1. a **recorded plan** (hypothesis, procedure, rollback) written before execution;
@@ -39,7 +37,6 @@ The one gated row exists for data protection, not technique restriction. Mutatin
 2. **Administrator rights are a diagnostic capability, not a key capability.** Elevation never implies access to key material, and a successful privileged operation never implies decryption is possible. Keys come from measured extraction, not assumed authority.
 3. **Machine scope and containment** (Authorization basis) hold for every module and every experiment.
 4. **Evidence discipline** (Integrity semantics) holds for every recovery claim, regardless of which technique produced the candidate plaintext.
-5. **No key extraction in the product.** Shipped code only consumes operator-supplied key material and reports when it is missing. Research notes about extracting or inferring keys may exist in this repository; product code, installers and support flows must not implement them.
 
 ## Integrity semantics
 
