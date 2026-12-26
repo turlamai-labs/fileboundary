@@ -25,7 +25,7 @@ concurrency:
 jobs:
   release:
     name: Release / Racket CS 9.3 + WinUI 3
-    runs-on: windows-latest
+    runs-on: [self-hosted, windows, x64]
     timeout-minutes: 50
     env:
       # set in the version step below
@@ -38,13 +38,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install Racket CS 9.3
-        uses: Bogdanp/setup-racket@v1.15
-        with:
-          architecture: x64
-          distribution: full
-          variant: CS
-          version: '9.3'
-
+      - name: Install Racket CS 9.3
       - name: Install pinned Rivet v0.14.0
         shell: pwsh
         run: |
