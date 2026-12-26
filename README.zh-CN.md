@@ -23,7 +23,7 @@
 
 ## 安装
 
-MSI 是主要安装方式，随每个带 tag 的版本发布，同时提供便携 zip 与源码包，校验值见 `SHA256SUMS.txt`。可下载[最新版本](https://github.com/turlamai-labs/fileboundary/releases/latest)，或在[发布页](https://github.com/turlamai-labs/fileboundary/releases)固定版本。CLI 目前从源码运行。MSI 尚无 Authenticode 签名，首次运行时 Windows SmartScreen 会提示；运行前请用 `SHA256SUMS.txt` 核对下载文件。参阅 [Windows QA](docs/windows-qa.zh-CN.md) 与 [安装发布策略](docs/decisions/ADR-0010-windows-msi-install-face.md)。
+MSI 是主要安装方式，随每个带 tag 的版本发布，同时提供便携 zip 与源码包，校验值见 `SHA256SUMS.txt`。可在[产品页](https://fileboundary.jrtx.site/)下载最新版本——安装包经 `dl.jrtx.site` 中转，无法访问时回退到[发布页](https://github.com/turlamai-labs/fileboundary/releases)，发布说明与 `SHA256SUMS.txt` 也在那里。CLI 目前从源码运行。MSI 尚无 Authenticode 签名，首次运行时 Windows SmartScreen 会提示；运行前请用 `SHA256SUMS.txt` 核对下载文件。参阅 [Windows QA](docs/windows-qa.zh-CN.md) 与 [安装发布策略](docs/decisions/ADR-0010-windows-msi-install-face.md)。
 
 ## 面向 agent 的命令行
 

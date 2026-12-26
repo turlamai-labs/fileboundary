@@ -4,7 +4,7 @@
 
 ## Install and start
 
-Choose an available Windows x64 package from [Releases](https://github.com/turlamai-labs/fileboundary/releases). Check the published checksum and release notes. Follow the installer instructions or extract the portable package and launch its documented executable. See [Windows QA](windows-qa.md).
+Download an available Windows x64 package from the [product page](https://fileboundary.jrtx.site/), which serves installers through `dl.jrtx.site`, or from [Releases](https://github.com/turlamai-labs/fileboundary/releases) when that host is unreachable. Check the published checksum and release notes. Follow the installer instructions or extract the portable package and launch its documented executable. See [Windows QA](windows-qa.md).
 
 ## Inspect files
 
