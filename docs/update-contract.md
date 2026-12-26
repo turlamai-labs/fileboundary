@@ -75,9 +75,8 @@ SHA-256-only `manifest.json` channel, which is retired.
 
 ## Release channel
 
-- Feed URL: `https://github.com/turlamai-labs/fileboundary/releases/latest/download/update-stable.json`
-  (fetch); artifact URLs inside the manifest are pinned to the concrete
-  release tag (immutable).
+- Feed URL: `https://dl.jrtx.site/turlamai-labs/fileboundary/releases/latest/download/update-stable.json`
+  (fetch through the dl.jrtx.site mirror, which proxies the GitHub release; artifact URLs inside the manifest are pinned to the concrete release tag (immutable) and also served through the mirror).
 - Single `stable` channel; staged rollout is supported by the pipeline
   (sticky per-install 0-99 bucket vs the manifest `rollout` percentage)
   and left at 100% unless a bad release needs throttling.
