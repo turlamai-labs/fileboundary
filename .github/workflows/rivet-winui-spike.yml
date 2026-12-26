@@ -18,18 +18,13 @@ concurrency:
 jobs:
   windows-native-spike:
     name: Real Rivet generated WinUI 3 build
-    runs-on: windows-latest
+    runs-on: [self-hosted, windows, x64]
     timeout-minutes: 50
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Install Racket CS
-        uses: Bogdanp/setup-racket@v1.15
-        with:
-          architecture: x64
-          distribution: full
-          variant: CS
-          version: "9.3"
+      - name: Install Racket CS
       - name: Install pinned Rivet
         shell: pwsh
         run: |
