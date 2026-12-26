@@ -4,7 +4,7 @@
 
 ## 安装与启动
 
-从[发布页](https://github.com/turlamai-labs/fileboundary/releases)选择实际提供的 Windows x64 安装包，核对发布说明与校验值。按安装器提示操作，或解压便携包后启动文档指定的程序。参阅 [Windows QA](windows-qa.zh-CN.md)。
+从[产品页](https://fileboundary.jrtx.site/)下载实际提供的 Windows x64 安装包（安装包经 `dl.jrtx.site` 中转，无法访问时回退到[发布页](https://github.com/turlamai-labs/fileboundary/releases)），核对发布说明与校验值。按安装器提示操作，或解压便携包后启动文档指定的程序。参阅 [Windows QA](windows-qa.zh-CN.md)。
 
 ## 检查文件
 
