@@ -87,7 +87,7 @@ jobs:
       - name: Signing preflight (trust root ↔ release key)
         shell: bash
         env:
-          RIVET_UPDATE_PRIVATE_KEY_PEM: ${{ secrets.RIVET_UPDATE_PRIVATE_KEY }}
+          RIVET_UPDATE_PRIVATE_KEY_PEM: ${{ secrets.UPDATE_ED25519_PRIVATE_KEY }}
           RIVET_UPDATE_KEY_ID: fileboundary-2026-12
         run: |
           set -euo pipefail
