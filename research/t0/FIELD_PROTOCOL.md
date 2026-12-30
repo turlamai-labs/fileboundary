@@ -9,7 +9,7 @@ with the protection system.
 
 Status legend: every step is read-only against originals, writes only to
 designated output directories, and records evidence per
-[docs/security.md](../docs/security.md). Steps 2b/3 are T1/T2-track work
+[docs/security.md](../../docs/security.md). Steps 2b/3 are T1/T2-track work
 under the ADR-0006 mandate; nothing here mutates protection-system state.
 
 ## Measured wrapper model (offline results, all `measured`)
@@ -75,16 +75,16 @@ python research/t0/esafenet_decryptor.py <wrapped-file> `
 ```
 
 Run per file from the inventory manifest; every output goes through the
-standard verification pipeline ([docs/security.md](../docs/security.md))
+standard verification pipeline ([docs/security.md](../../docs/security.md))
 before any `verified` verdict is recorded. Batch results reconcile against
-the manifest per [docs/recovery-workflow.md](../docs/recovery-workflow.md).
+the manifest per [docs/recovery-workflow.md](../../docs/recovery-workflow.md).
 
 ## Expected outcome
 
 - Wrapper fully modeled; both missing constants collected in minutes.
 - Offline decryptor reaches `VERIFIED` on twins (strongest evidence:
   byte-identity with plaintext twins), then on backlog files at batch
-  scale — track T0+T4 of [docs/adversarial-research.md](../docs/adversarial-research.md) complete.
+  scale — track T0+T4 of [docs/adversarial-research.md](../../docs/adversarial-research.md) complete.
 - If the live policy pad differs per policy revision (check: a backlog
   file that fails CRC under the completed pad), repeat step 2 against one
   file of that revision — the pad is per-policy, not per-file.
