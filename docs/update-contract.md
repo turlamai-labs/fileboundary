@@ -82,7 +82,7 @@ SHA-256-only `manifest.json` channel, which is retired.
   and left at 100% unless a bad release needs throttling.
 - Downgrades are refused (SemVer comparison against the running version).
 - `scripts/update-keys.sh` generates the signing keypair (private PEM in
-  the operator key directory + GitHub secret `RIVET_UPDATE_PRIVATE_KEY`);
+  the operator key directory + GitHub secret `UPDATE_ED25519_PRIVATE_KEY`);
   `scripts/check-release-signing-key.sh` runs before packaging and again
   before publication and fails closed on any mismatch with the embedded
   trust root.

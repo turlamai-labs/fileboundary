@@ -38,7 +38,7 @@
          updater-state)
 
 ;; The updater trust root: SPKI DER of the Ed25519 public key whose
-;; private half lives in the GitHub secret RIVET_UPDATE_PRIVATE_KEY.
+;; private half lives in the GitHub secret UPDATE_ED25519_PRIVATE_KEY.
 ;; Regenerate with scripts/update-keys.sh; rotation policy in
 ;; docs/update-contract.md. scripts/check-release-signing-key.sh parses
 ;; this define (keep the literal on its own line below the define).

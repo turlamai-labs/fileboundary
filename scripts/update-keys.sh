@@ -10,7 +10,7 @@
 # root scripts/check-release-signing-key.sh compares against).
 #
 # One-time: also put the PEM into the GitHub secret
-# RIVET_UPDATE_PRIVATE_KEY so release.yml can sign manifests.
+# UPDATE_ED25519_PRIVATE_KEY so release.yml can sign manifests.
 set -euo pipefail
 
 KEY_PATH="${1:-${FILEBOUNDARY_KEYS_DIR:-$HOME/Codes/fileboundary-keys}/update-signing-key.pem}"
@@ -45,6 +45,6 @@ umask 077
 PUB_DER_B64="$("$OPENSSL_BIN" pkey -in "$KEY_PATH" -pubout -outform DER 2>/dev/null | base64 -w0)"
 
 echo "Private key: $KEY_PATH  (back this up; put the PEM in GitHub secret"
-echo "             RIVET_UPDATE_PRIVATE_KEY)"
+echo "             UPDATE_ED25519_PRIVATE_KEY)"
 echo "Public key (SPKI DER, base64 — embed in app/update.rkt):"
 echo "$PUB_DER_B64"
