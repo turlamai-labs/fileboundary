@@ -22,4 +22,4 @@ labels: bug
 
 Paste the CLI JSON envelope (`stdout`) and/or the relevant audit-log record.
 
-**Sanitize before pasting** ([docs/security.md](../docs/security.md#data-safety)): no file contents, no recovered data, no keys or credentials, no personal paths beyond what the report needs.
+**Sanitize before pasting** ([docs/security.md](../../docs/security.md#data-safety)): no file contents, no recovered data, no keys or credentials, no personal paths beyond what the report needs.
